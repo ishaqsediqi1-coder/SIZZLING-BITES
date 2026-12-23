@@ -97,12 +97,10 @@ jobs:
             echo "ERROR: export_presets.cfg is missing."
             exit 1
           fi
-
       - name: Build APK
         run: |
-          godot --headless --path . --export-debug "Android" SIZZLING-BITES.apk 2>&1 | grep -iE "error|warning|preset|keystore|sdk|export" || true
           godot --headless --path . --export-debug "Android" SIZZLING-BITES.apk
-
+      
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
