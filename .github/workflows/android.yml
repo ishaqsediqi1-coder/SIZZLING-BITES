@@ -6,11 +6,27 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Download project
         uses: actions/checkout@v4
 
-      - name: Build Android APK
-        uses: docker://barichello/godot-ci:4.3.0
+      - name: Install Godot
+        uses: chickensoft-games/setup-godot@v2
         with:
-          args: godot --headless --path . --export-debug "Android" SIZZLING-BITES.apk
+          version: 4.3.0
+          use-dotnet: false
+          export-templates: true
+
+      - name: Install Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Build APK
+        run: |
+          godot --headless --path . --export-debug "Android" SIZZLING-BITES.apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: SIZZLING-BITES-APK
+          path: SIZZLING-BITES.apk
