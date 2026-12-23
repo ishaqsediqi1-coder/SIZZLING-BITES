@@ -26,7 +26,7 @@ jobs:
         with:
           version: 4.3.0
           use-dotnet: false
-          export-templates: true
+          include-templates: true
 
       - name: Setup Android Command-Line Tools & SDK
         run: |
@@ -100,8 +100,8 @@ jobs:
 
       - name: Build APK
         run: |
-          adb kill-server || true
-          godot --headless --path . --verbose --export-debug "Android" SIZZLING-BITES.apk
+          godot --headless --path . --export-debug "Android" SIZZLING-BITES.apk 2>&1 | grep -iE "error|warning|preset|keystore|sdk|export" || true
+          godot --headless --path . --export-debug "Android" SIZZLING-BITES.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
