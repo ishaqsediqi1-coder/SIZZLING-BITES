@@ -1,4 +1,3 @@
-
 name: Build SIZZLING BITES APK
 
 on:
@@ -73,6 +72,13 @@ jobs:
           export/android/debug_keystore_user = "androiddebugkey"
           export/android/debug_keystore_password = "android"
           EOF
+
+      - name: Check export_presets.cfg
+        run: |
+          if [ ! -f export_presets.cfg ]; then
+            echo "ERROR: export_presets.cfg is missing. Create an Android preset in Godot Editor and commit it."
+            exit 1
+          fi
 
       - name: Build APK
         run: |
