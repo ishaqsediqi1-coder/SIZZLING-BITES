@@ -73,15 +73,34 @@ jobs:
           export/android/debug_keystore_password = "android"
           EOF
 
+      - name: Install Godot 4.3 Export Templates
+        run: |
+          set -e
+          TEMPLATE_DIR="$HOME/.local/share/godot/export_templates/4.3.stable"
+          mkdir -p "$TEMPLATE_DIR" /tmp/godot_templates
+          cd /tmp
+          curl -fsSL -o templates.tpz \
+            "https://github.com/godotengine/godot-builds/releases/download/4.3-stable/Godot_v4.3-stable_export_templates.tpz"
+          unzip -q templates.tpz -d /tmp/godot_templates
+
+          if [ -d /tmp/godot_templates/templates ]; then
+            mv /tmp/godot_templates/templates/* "$TEMPLATE_DIR/"
+          else
+            mv /tmp/godot_templates/* "$TEMPLATE_DIR/"
+          fi
+
+          ls -la "$TEMPLATE_DIR"
+
       - name: Check export_presets.cfg
         run: |
           if [ ! -f export_presets.cfg ]; then
-            echo "ERROR: export_presets.cfg is missing. Create an Android preset in Godot Editor and commit it."
+            echo "ERROR: export_presets.cfg is missing."
             exit 1
           fi
 
       - name: Build APK
         run: |
+          adb kill-server || true
           godot --headless --path . --export-debug "Android" SIZZLING-BITES.apk
 
       - name: Upload APK
