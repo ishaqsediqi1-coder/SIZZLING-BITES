@@ -101,7 +101,7 @@ jobs:
       - name: Build APK
         run: |
           adb kill-server || true
-          godot --headless --path . --export-debug "Android" SIZZLING-BITES.apk
+          godot --headless --path . --verbose --export-debug "Android" SIZZLING-BITES.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
